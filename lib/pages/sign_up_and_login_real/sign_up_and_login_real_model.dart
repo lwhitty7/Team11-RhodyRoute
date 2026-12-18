@@ -1,5 +1,6 @@
 import '/components/auth_header_widget.dart';
 import '/components/button_widget.dart';
+import '/components/text_field_passwords_widget.dart';
 import '/components/text_field_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
@@ -8,6 +9,10 @@ import 'package:flutter/material.dart';
 
 class SignUpAndLoginRealModel
     extends FlutterFlowModel<SignUpAndLoginRealWidget> {
+  ///  Local state fields for this page.
+
+  bool isProcessingSnackBar = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Model for AuthHeader.
@@ -21,42 +26,43 @@ class SignUpAndLoginRealModel
 
   // Model for EmailLogIn.
   late TextFieldModel emailLogInModel;
-  // Model for PasswordLogIn.
-  late TextFieldModel passwordLogInModel;
-  // Model for Button.
-  late ButtonModel buttonModel1;
-  // Model for Button.
-  late ButtonModel buttonModel2;
-  // Model for Button.
-  late ButtonModel buttonModel3;
+  // Model for SigninPassword.
+  late TextFieldPasswordsModel signinPasswordModel;
+  // Model for ButtonForgotPW.
+  late ButtonModel buttonForgotPWModel;
+  // Model for ButtonSignIn.
+  late ButtonModel buttonSignInModel;
+  // Model for ButtomSSO.
+  late ButtonModel buttomSSOModel;
   // Model for signupFullNameField.
   late TextFieldModel signupFullNameFieldModel;
   // Model for signupEmailField.
   late TextFieldModel signupEmailFieldModel;
   // Model for signupPasswordField.
-  late TextFieldModel signupPasswordFieldModel;
+  late TextFieldPasswordsModel signupPasswordFieldModel;
   // Model for signupConfirmPasswordField.
-  late TextFieldModel signupConfirmPasswordFieldModel;
-  // Model for Button.
-  late ButtonModel buttonModel4;
-  // Model for Button.
-  late ButtonModel buttonModel5;
+  late TextFieldPasswordsModel signupConfirmPasswordFieldModel;
+  // Model for ButtonCreateAcc.
+  late ButtonModel buttonCreateAccModel;
+  // Model for ButtonGuest.
+  late ButtonModel buttonGuestModel;
 
   @override
   void initState(BuildContext context) {
     authHeaderModel = createModel(context, () => AuthHeaderModel());
     emailLogInModel = createModel(context, () => TextFieldModel());
-    passwordLogInModel = createModel(context, () => TextFieldModel());
-    buttonModel1 = createModel(context, () => ButtonModel());
-    buttonModel2 = createModel(context, () => ButtonModel());
-    buttonModel3 = createModel(context, () => ButtonModel());
+    signinPasswordModel = createModel(context, () => TextFieldPasswordsModel());
+    buttonForgotPWModel = createModel(context, () => ButtonModel());
+    buttonSignInModel = createModel(context, () => ButtonModel());
+    buttomSSOModel = createModel(context, () => ButtonModel());
     signupFullNameFieldModel = createModel(context, () => TextFieldModel());
     signupEmailFieldModel = createModel(context, () => TextFieldModel());
-    signupPasswordFieldModel = createModel(context, () => TextFieldModel());
+    signupPasswordFieldModel =
+        createModel(context, () => TextFieldPasswordsModel());
     signupConfirmPasswordFieldModel =
-        createModel(context, () => TextFieldModel());
-    buttonModel4 = createModel(context, () => ButtonModel());
-    buttonModel5 = createModel(context, () => ButtonModel());
+        createModel(context, () => TextFieldPasswordsModel());
+    buttonCreateAccModel = createModel(context, () => ButtonModel());
+    buttonGuestModel = createModel(context, () => ButtonModel());
   }
 
   @override
@@ -64,15 +70,15 @@ class SignUpAndLoginRealModel
     authHeaderModel.dispose();
     tabBarController?.dispose();
     emailLogInModel.dispose();
-    passwordLogInModel.dispose();
-    buttonModel1.dispose();
-    buttonModel2.dispose();
-    buttonModel3.dispose();
+    signinPasswordModel.dispose();
+    buttonForgotPWModel.dispose();
+    buttonSignInModel.dispose();
+    buttomSSOModel.dispose();
     signupFullNameFieldModel.dispose();
     signupEmailFieldModel.dispose();
     signupPasswordFieldModel.dispose();
     signupConfirmPasswordFieldModel.dispose();
-    buttonModel4.dispose();
-    buttonModel5.dispose();
+    buttonCreateAccModel.dispose();
+    buttonGuestModel.dispose();
   }
 }

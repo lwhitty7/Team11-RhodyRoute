@@ -75,7 +75,8 @@ class _ProfileMenuItemWidgetState extends State<ProfileMenuItemWidget> {
                   shape: BoxShape.rectangle,
                 ),
                 alignment: AlignmentDirectional(0.0, 0.0),
-                child: widget.icon!,
+                child: valueOrDefault<Widget>(
+                    widget.icon, const SizedBox.shrink()),
               ),
               Expanded(
                 flex: 1,

@@ -110,7 +110,9 @@ class _ProfileScreenWidgetState extends State<ProfileScreenWidget> {
                           children: [
                             AuthUserStreamWidget(
                               builder: (context) => Text(
-                                currentUserDisplayName,
+                                currentUserDisplayName != ''
+                                    ? currentUserDisplayName
+                                    : 'Guest User',
                                 style: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .override(
@@ -130,7 +132,9 @@ class _ProfileScreenWidgetState extends State<ProfileScreenWidget> {
                               ),
                             ),
                             Text(
-                              currentUserEmail,
+                              currentUserEmail != ''
+                                  ? currentUserEmail
+                                  : 'Guest User',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -185,7 +189,13 @@ class _ProfileScreenWidgetState extends State<ProfileScreenWidget> {
                                 AuthUserStreamWidget(
                                   builder: (context) => Text(
                                     valueOrDefault(
-                                        currentUserDocument?.yearLevel, ''),
+                                                    currentUserDocument
+                                                        ?.yearLevel,
+                                                    '') !=
+                                                ''
+                                        ? valueOrDefault(
+                                            currentUserDocument?.yearLevel, '')
+                                        : 'Guest User',
                                     style: FlutterFlowTheme.of(context)
                                         .labelMedium
                                         .override(
@@ -235,6 +245,39 @@ class _ProfileScreenWidgetState extends State<ProfileScreenWidget> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        Container(
+                          decoration: BoxDecoration(),
+                          alignment: AlignmentDirectional(0.0, 0.0),
+                          child: AuthUserStreamWidget(
+                            builder: (context) => Text(
+                              valueOrDefault(
+                                              currentUserDocument?.yearLevel,
+                                              '') ==
+                                          ''
+                                  ? 'You are a Guest user so this screen is unavailable to you. Please sign in to be able use the application fully!'
+                                  : ' ',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    font: GoogleFonts.sourceSans3(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                            ),
+                          ),
+                        ),
                         InkWell(
                           splashColor: Colors.transparent,
                           focusColor: Colors.transparent,

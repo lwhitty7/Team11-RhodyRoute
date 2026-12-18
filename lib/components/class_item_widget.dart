@@ -1,7 +1,12 @@
+import '/backend/backend.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:webviewx_plus/webviewx_plus.dart';
 import 'class_item_model.dart';
 export 'class_item_model.dart';
 
@@ -12,6 +17,8 @@ class ClassItemWidget extends StatefulWidget {
     String? location,
     String? name,
     String? time,
+    required this.classRef,
+    required this.classEditItem,
   })  : this.days = days ?? 'MW',
         this.location = location ?? 'Lippitt Hall, Rm 202',
         this.name = name ?? 'Introduction to Design',
@@ -21,6 +28,8 @@ class ClassItemWidget extends StatefulWidget {
   final String location;
   final String name;
   final String time;
+  final DocumentReference? classRef;
+  final ClassSchedulesRecord? classEditItem;
 
   @override
   State<ClassItemWidget> createState() => _ClassItemWidgetState();
@@ -206,6 +215,90 @@ class _ClassItemWidgetState extends State<ClassItemWidget> {
                         ),
                   ),
                 ].divide(SizedBox(height: 4.0)),
+              ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
+                children: [
+                  FlutterFlowIconButton(
+                    borderRadius: 8.0,
+                    buttonSize: 32.0,
+                    fillColor: FlutterFlowTheme.of(context).transparent,
+                    icon: Icon(
+                      Icons.edit_rounded,
+                      color: FlutterFlowTheme.of(context).tertiary,
+                      size: 20.0,
+                    ),
+                    onPressed: () async {
+                      logFirebaseEvent(
+                          'CLASS_ITEM_COMP_edit_rounded_ICN_ON_TAP');
+                      logFirebaseEvent('IconButton_update_app_state');
+                      FFAppState().isOnEditingClass = true;
+                      safeSetState(() {});
+                      logFirebaseEvent('IconButton_navigate_to');
+
+                      context.pushNamed(
+                        AddClassScheduleWidget.routeName,
+                        queryParameters: {
+                          'isEditing': serializeParam(
+                            true,
+                            ParamType.bool,
+                          ),
+                          'taskDoc': serializeParam(
+                            widget.classEditItem,
+                            ParamType.Document,
+                          ),
+                        }.withoutNulls,
+                        extra: <String, dynamic>{
+                          'taskDoc': widget.classEditItem,
+                        },
+                      );
+                    },
+                  ),
+                  FlutterFlowIconButton(
+                    borderRadius: 8.0,
+                    buttonSize: 32.0,
+                    fillColor: FlutterFlowTheme.of(context).transparent,
+                    icon: Icon(
+                      Icons.delete_forever,
+                      color: Color(0xFFF80D0D),
+                      size: 20.0,
+                    ),
+                    onPressed: () async {
+                      logFirebaseEvent('CLASS_ITEM_delete_forever_ICN_ON_TAP');
+                      logFirebaseEvent('IconButton_alert_dialog');
+                      var confirmDialogResponse = await showDialog<bool>(
+                            context: context,
+                            builder: (alertDialogContext) {
+                              return WebViewAware(
+                                child: AlertDialog(
+                                  title: Text('Remove Class'),
+                                  content: Text(
+                                      'Are you sure you want to remove this class from your schedule?'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, false),
+                                      child: Text('Cancel'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, true),
+                                      child: Text('Remove'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ) ??
+                          false;
+                      if (confirmDialogResponse) {
+                        logFirebaseEvent('IconButton_backend_call');
+                        await widget.classRef!.delete();
+                      }
+                    },
+                  ),
+                ].divide(SizedBox(height: 20.0)),
               ),
             ].divide(SizedBox(width: 16.0)),
           ),

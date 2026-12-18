@@ -2,6 +2,7 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/auth_header_widget.dart';
 import '/components/button_widget.dart';
+import '/components/text_field_passwords_widget.dart';
 import '/components/text_field_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -95,7 +96,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                               updateCallback: () => safeSetState(() {}),
                               child: AuthHeaderWidget(
                                 subtitle: 'Campus navigation made simple',
-                                title: 'Rhody Maps',
+                                title: 'Rhody Route',
                               ),
                             ),
                             Container(
@@ -177,7 +178,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                           text: getRemoteConfigBool(
                                                   'show_guest_login')
                                               ? 'Guest'
-                                              : '',
+                                              : 'Guest',
                                         ),
                                       ],
                                       controller: _model.tabBarController,
@@ -248,29 +249,23 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                   children: [
                                                     wrapWithModel(
                                                       model: _model
-                                                          .passwordLogInModel,
+                                                          .signinPasswordModel,
                                                       updateCallback: () =>
                                                           safeSetState(() {}),
-                                                      child: TextFieldWidget(
+                                                      child:
+                                                          TextFieldPasswordsWidget(
                                                         label: 'Password',
                                                         labelPresent: true,
-                                                        helper: '',
                                                         helperPresent: false,
                                                         leadingIcon: Icon(
                                                           Icons.lock_outlined,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
-                                                          size: 24.0,
                                                         ),
                                                         leadingIconPresent:
                                                             true,
                                                         trailingIconPresent:
                                                             false,
-                                                        hint: '••••••••',
-                                                        value: '',
-                                                        onChange: '',
-                                                        onSubmit: '',
+                                                        hint:
+                                                            'e.g. iloveRhodyRoute123',
                                                         variant: 'outlined',
                                                         error: false,
                                                       ),
@@ -286,7 +281,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                       children: [
                                                         wrapWithModel(
                                                           model: _model
-                                                              .buttonModel1,
+                                                              .buttonForgotPWModel,
                                                           updateCallback: () =>
                                                               safeSetState(
                                                                   () {}),
@@ -302,7 +297,34 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                             loading: false,
                                                             disabled: false,
                                                             onTapAction:
-                                                                () async {},
+                                                                () async {
+                                                              logFirebaseEvent(
+                                                                  'SIGN_UP_AND_LOGIN_REAL_ButtonForgotPW_CA');
+                                                              logFirebaseEvent(
+                                                                  'ButtonForgotPW_show_snack_bar');
+                                                              ScaffoldMessenger
+                                                                      .of(context)
+                                                                  .showSnackBar(
+                                                                SnackBar(
+                                                                  content: Text(
+                                                                    'Too bad :)',
+                                                                    style:
+                                                                        TextStyle(
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primaryText,
+                                                                    ),
+                                                                  ),
+                                                                  duration: Duration(
+                                                                      milliseconds:
+                                                                          4000),
+                                                                  backgroundColor:
+                                                                      FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .secondaryBackground,
+                                                                ),
+                                                              );
+                                                            },
                                                           ),
                                                         ),
                                                       ],
@@ -330,19 +352,11 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                       Colors.transparent,
                                                   onTap: () async {
                                                     logFirebaseEvent(
-                                                        'SIGN_UP_AND_LOGIN_REAL_Button_ON_TAP');
-                                                    logFirebaseEvent(
-                                                        'Button_google_analytics_event');
-                                                    logFirebaseEvent(
-                                                      'login',
-                                                      parameters: {
-                                                        'Param 1':
-                                                            'loginButton',
-                                                      },
-                                                    );
+                                                        'SIGN_UP_AND_LOGIN_REAL_ButtonSignIn_ON_T');
                                                   },
                                                   child: wrapWithModel(
-                                                    model: _model.buttonModel2,
+                                                    model: _model
+                                                        .buttonSignInModel,
                                                     updateCallback: () =>
                                                         safeSetState(() {}),
                                                     child: ButtonWidget(
@@ -356,14 +370,23 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                       disabled: false,
                                                       onTapAction: () async {
                                                         logFirebaseEvent(
-                                                            'SIGN_UP_AND_LOGIN_REAL_Button_CALLBACK');
+                                                            'SIGN_UP_AND_LOGIN_REAL_ButtonSignIn_CALL');
                                                         if (functions
                                                             .checkDomain(_model
                                                                 .emailLogInModel
                                                                 .inputTextController
                                                                 .text)) {
                                                           logFirebaseEvent(
-                                                              'Button_auth');
+                                                              'ButtonSignIn_google_analytics_event');
+                                                          logFirebaseEvent(
+                                                            'login',
+                                                            parameters: {
+                                                              'Param 1':
+                                                                  'loginButton',
+                                                            },
+                                                          );
+                                                          logFirebaseEvent(
+                                                              'ButtonSignIn_auth');
                                                           GoRouter.of(context)
                                                               .prepareAuthEvent();
 
@@ -376,7 +399,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                 .inputTextController
                                                                 .text,
                                                             _model
-                                                                .passwordLogInModel
+                                                                .signinPasswordModel
                                                                 .inputTextController
                                                                 .text,
                                                           );
@@ -385,7 +408,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                           }
 
                                                           logFirebaseEvent(
-                                                              'Button_backend_call');
+                                                              'ButtonSignIn_backend_call');
 
                                                           await currentUserReference!
                                                               .update({
@@ -413,7 +436,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                 false,
                                                               )) {
                                                             logFirebaseEvent(
-                                                                'Button_navigate_to');
+                                                                'ButtonSignIn_navigate_to');
 
                                                             context.pushNamedAuth(
                                                                 UserSatisfactionSurveryWidget
@@ -422,7 +445,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                     .mounted);
                                                           } else {
                                                             logFirebaseEvent(
-                                                                'Button_navigate_to');
+                                                                'ButtonSignIn_navigate_to');
 
                                                             context.pushNamedAuth(
                                                                 CampusInteractiveMapWidget
@@ -431,30 +454,58 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                     .mounted);
                                                           }
                                                         } else {
-                                                          logFirebaseEvent(
-                                                              'Button_show_snack_bar');
-                                                          ScaffoldMessenger.of(
-                                                                  context)
-                                                              .showSnackBar(
-                                                            SnackBar(
-                                                              content: Text(
-                                                                'Invalid Login',
-                                                                style:
-                                                                    TextStyle(
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .primaryText,
+                                                          if (_model
+                                                                  .isProcessingSnackBar ==
+                                                              false) {
+                                                            logFirebaseEvent(
+                                                                'ButtonSignIn_update_page_state');
+                                                            _model.isProcessingSnackBar =
+                                                                true;
+                                                            safeSetState(() {});
+                                                            logFirebaseEvent(
+                                                                'ButtonSignIn_show_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  'Please use your URI email',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                  ),
                                                                 ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        2050),
+                                                                backgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .secondaryBackground,
                                                               ),
-                                                              duration: Duration(
-                                                                  milliseconds:
-                                                                      4000),
-                                                              backgroundColor:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .secondary,
-                                                            ),
-                                                          );
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'ButtonSignIn_wait__delay');
+                                                            await Future
+                                                                .delayed(
+                                                              Duration(
+                                                                milliseconds:
+                                                                    3000,
+                                                              ),
+                                                            );
+                                                            logFirebaseEvent(
+                                                                'ButtonSignIn_hide_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .hideCurrentSnackBar();
+                                                            logFirebaseEvent(
+                                                                'ButtonSignIn_update_page_state');
+                                                            _model.isProcessingSnackBar =
+                                                                false;
+                                                            safeSetState(() {});
+                                                          }
                                                           return;
                                                         }
                                                       },
@@ -533,7 +584,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                       SizedBox(width: 16.0)),
                                                 ),
                                                 wrapWithModel(
-                                                  model: _model.buttonModel3,
+                                                  model: _model.buttomSSOModel,
                                                   updateCallback: () =>
                                                       safeSetState(() {}),
                                                   child: ButtonWidget(
@@ -548,13 +599,28 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                     iconPresent: true,
                                                     iconEndPresent: false,
                                                     content:
-                                                        'Continue with SSO',
+                                                        'Create an Account!',
                                                     variant: 'outline',
                                                     size: 'medium',
                                                     fullWidth: true,
                                                     loading: false,
                                                     disabled: false,
-                                                    onTapAction: () async {},
+                                                    onTapAction: () async {
+                                                      logFirebaseEvent(
+                                                          'SIGN_UP_AND_LOGIN_REAL_ButtomSSO_CALLBAC');
+                                                      logFirebaseEvent(
+                                                          'ButtomSSO_tab_bar');
+                                                      safeSetState(() {
+                                                        _model.tabBarController!
+                                                            .animateTo(
+                                                          1,
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  300),
+                                                          curve: Curves.ease,
+                                                        );
+                                                      });
+                                                    },
                                                   ),
                                                 ),
                                                 Container(
@@ -793,7 +859,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                       helper: '',
                                                       helperPresent: false,
                                                       leadingIcon: Icon(
-                                                        Icons.help,
+                                                        Icons.email_outlined,
                                                         color:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -816,27 +882,19 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                         .signupPasswordFieldModel,
                                                     updateCallback: () =>
                                                         safeSetState(() {}),
-                                                    child: TextFieldWidget(
+                                                    child:
+                                                        TextFieldPasswordsWidget(
                                                       label: 'Password',
                                                       labelPresent: true,
-                                                      helper: '',
                                                       helperPresent: false,
                                                       leadingIcon: Icon(
-                                                        Icons
-                                                            .lock_outline_rounded,
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                        size: 24.0,
+                                                        Icons.lock_outlined,
                                                       ),
                                                       leadingIconPresent: true,
                                                       trailingIconPresent:
                                                           false,
-                                                      hint: '••••••••',
-                                                      value: '',
-                                                      onChange: '',
-                                                      onSubmit: '',
+                                                      hint:
+                                                          'e.g. iloveRhodyRoute123',
                                                       variant: 'outlined',
                                                       error: false,
                                                     ),
@@ -846,27 +904,19 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                         .signupConfirmPasswordFieldModel,
                                                     updateCallback: () =>
                                                         safeSetState(() {}),
-                                                    child: TextFieldWidget(
+                                                    child:
+                                                        TextFieldPasswordsWidget(
                                                       label: 'Confirm Password',
                                                       labelPresent: true,
-                                                      helper: '',
                                                       helperPresent: false,
                                                       leadingIcon: Icon(
-                                                        Icons
-                                                            .lock_reset_rounded,
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                        size: 24.0,
+                                                        Icons.lock_outlined,
                                                       ),
                                                       leadingIconPresent: true,
                                                       trailingIconPresent:
                                                           false,
-                                                      hint: '••••••••',
-                                                      value: '',
-                                                      onChange: '',
-                                                      onSubmit: '',
+                                                      hint:
+                                                          'e.g. iloveRhodyRoute123',
                                                       variant: 'outlined',
                                                       error: false,
                                                     ),
@@ -900,20 +950,11 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                             Colors.transparent,
                                                         onTap: () async {
                                                           logFirebaseEvent(
-                                                              'SIGN_UP_AND_LOGIN_REAL_Button_ON_TAP');
-                                                          logFirebaseEvent(
-                                                              'Button_google_analytics_event');
-                                                          logFirebaseEvent(
-                                                            'signup',
-                                                            parameters: {
-                                                              'Param 1':
-                                                                  'signupButton',
-                                                            },
-                                                          );
+                                                              'SIGN_UP_AND_LOGIN_REAL_ButtonCreateAcc_O');
                                                         },
                                                         child: wrapWithModel(
                                                           model: _model
-                                                              .buttonModel4,
+                                                              .buttonCreateAccModel,
                                                           updateCallback: () =>
                                                               safeSetState(
                                                                   () {}),
@@ -931,7 +972,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                             onTapAction:
                                                                 () async {
                                                               logFirebaseEvent(
-                                                                  'SIGN_UP_AND_LOGIN_REAL_Button_CALLBACK');
+                                                                  'SIGN_UP_AND_LOGIN_REAL_ButtonCreateAcc_C');
                                                               if (functions
                                                                   .checkDomain(
                                                                       valueOrDefault<
@@ -943,7 +984,16 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                 'none',
                                                               ))) {
                                                                 logFirebaseEvent(
-                                                                    'Button_auth');
+                                                                    'ButtonCreateAcc_google_analytics_event');
+                                                                logFirebaseEvent(
+                                                                  'signup',
+                                                                  parameters: {
+                                                                    'Param 1':
+                                                                        'signupButton',
+                                                                  },
+                                                                );
+                                                                logFirebaseEvent(
+                                                                    'ButtonCreateAcc_auth');
                                                                 GoRouter.of(
                                                                         context)
                                                                     .prepareAuthEvent();
@@ -987,7 +1037,7 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                 }
 
                                                                 logFirebaseEvent(
-                                                                    'Button_navigate_to');
+                                                                    'ButtonCreateAcc_navigate_to');
 
                                                                 context.pushNamedAuth(
                                                                     ProfileCreationWidget
@@ -995,29 +1045,59 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                                                     context
                                                                         .mounted);
                                                               } else {
-                                                                logFirebaseEvent(
-                                                                    'Button_show_snack_bar');
-                                                                ScaffoldMessenger.of(
-                                                                        context)
-                                                                    .showSnackBar(
-                                                                  SnackBar(
-                                                                    content:
-                                                                        Text(
-                                                                      'Invalid Email',
-                                                                      style:
-                                                                          TextStyle(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryText,
+                                                                if (_model
+                                                                        .isProcessingSnackBar ==
+                                                                    false) {
+                                                                  logFirebaseEvent(
+                                                                      'ButtonCreateAcc_update_page_state');
+                                                                  _model.isProcessingSnackBar =
+                                                                      true;
+                                                                  safeSetState(
+                                                                      () {});
+                                                                  logFirebaseEvent(
+                                                                      'ButtonCreateAcc_show_snack_bar');
+                                                                  ScaffoldMessenger.of(
+                                                                          context)
+                                                                      .showSnackBar(
+                                                                    SnackBar(
+                                                                      content:
+                                                                          Text(
+                                                                        'Please use your URI email',
+                                                                        style:
+                                                                            TextStyle(
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).primaryText,
+                                                                        ),
                                                                       ),
+                                                                      duration: Duration(
+                                                                          milliseconds:
+                                                                              2050),
+                                                                      backgroundColor:
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .secondaryBackground,
                                                                     ),
-                                                                    duration: Duration(
-                                                                        milliseconds:
-                                                                            4000),
-                                                                    backgroundColor:
-                                                                        FlutterFlowTheme.of(context)
-                                                                            .secondary,
-                                                                  ),
-                                                                );
+                                                                  );
+                                                                  logFirebaseEvent(
+                                                                      'ButtonCreateAcc_wait__delay');
+                                                                  await Future
+                                                                      .delayed(
+                                                                    Duration(
+                                                                      milliseconds:
+                                                                          3000,
+                                                                    ),
+                                                                  );
+                                                                  logFirebaseEvent(
+                                                                      'ButtonCreateAcc_hide_snack_bar');
+                                                                  ScaffoldMessenger.of(
+                                                                          context)
+                                                                      .hideCurrentSnackBar();
+                                                                  logFirebaseEvent(
+                                                                      'ButtonCreateAcc_update_page_state');
+                                                                  _model.isProcessingSnackBar =
+                                                                      false;
+                                                                  safeSetState(
+                                                                      () {});
+                                                                }
                                                                 return;
                                                               }
                                                             },
@@ -1038,198 +1118,195 @@ class _SignUpAndLoginRealWidgetState extends State<SignUpAndLoginRealWidget>
                                               (FFMainAxisAlignment.start)
                                                   .flutterValue,
                                           children: [
-                                            if (getRemoteConfigBool(
-                                                'show_guest_login'))
-                                              Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        0.0, 30.0, 0.0, 0.0),
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    InkWell(
-                                                      splashColor:
-                                                          Colors.transparent,
-                                                      focusColor:
-                                                          Colors.transparent,
-                                                      hoverColor:
-                                                          Colors.transparent,
-                                                      highlightColor:
-                                                          Colors.transparent,
-                                                      onTap: () async {
-                                                        logFirebaseEvent(
-                                                            'SIGN_UP_AND_LOGIN_REAL_Button_ON_TAP');
-                                                        logFirebaseEvent(
-                                                            'Button_google_analytics_event');
-                                                        logFirebaseEvent(
-                                                          'guest',
-                                                          parameters: {
-                                                            'Param 1':
-                                                                'guestButton',
-                                                          },
-                                                        );
-                                                      },
-                                                      child: wrapWithModel(
-                                                        model:
-                                                            _model.buttonModel5,
-                                                        updateCallback: () =>
-                                                            safeSetState(() {}),
-                                                        child: ButtonWidget(
-                                                          icon: Icon(
-                                                            Icons
-                                                                .arrow_forward_rounded,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .primaryText,
-                                                            size: 24.0,
-                                                          ),
-                                                          iconPresent: true,
-                                                          iconEndPresent: false,
-                                                          content:
-                                                              'Continue as Guest',
-                                                          variant: 'primary',
-                                                          size: 'large',
-                                                          fullWidth: true,
-                                                          loading: false,
-                                                          disabled: false,
-                                                          onTapAction:
-                                                              () async {
-                                                            logFirebaseEvent(
-                                                                'SIGN_UP_AND_LOGIN_REAL_Button_CALLBACK');
-                                                            logFirebaseEvent(
-                                                                'Button_auth');
-                                                            GoRouter.of(context)
-                                                                .prepareAuthEvent();
-                                                            final user =
-                                                                await authManager
-                                                                    .signInAnonymously(
-                                                                        context);
-                                                            if (user == null) {
-                                                              return;
-                                                            }
-
-                                                            context.goNamedAuth(
-                                                                CampusInteractiveMapWidget
-                                                                    .routeName,
-                                                                context
-                                                                    .mounted);
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              0.0, 0.0),
-                                                      child: Container(
-                                                        decoration:
-                                                            BoxDecoration(
+                                            Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      0.0, 30.0, 0.0, 0.0),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  InkWell(
+                                                    splashColor:
+                                                        Colors.transparent,
+                                                    focusColor:
+                                                        Colors.transparent,
+                                                    hoverColor:
+                                                        Colors.transparent,
+                                                    highlightColor:
+                                                        Colors.transparent,
+                                                    onTap: () async {
+                                                      logFirebaseEvent(
+                                                          'SIGN_UP_AND_LOGIN_REAL_ButtonGuest_ON_TA');
+                                                    },
+                                                    child: wrapWithModel(
+                                                      model: _model
+                                                          .buttonGuestModel,
+                                                      updateCallback: () =>
+                                                          safeSetState(() {}),
+                                                      child: ButtonWidget(
+                                                        icon: Icon(
+                                                          Icons
+                                                              .arrow_forward_rounded,
                                                           color: FlutterFlowTheme
                                                                   .of(context)
-                                                              .secondaryBackground,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      16.0),
-                                                          shape: BoxShape
-                                                              .rectangle,
-                                                          border: Border.all(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .alternate,
-                                                            width: 1.0,
-                                                          ),
+                                                              .primaryText,
+                                                          size: 24.0,
                                                         ),
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsets.all(
-                                                                  24.0),
-                                                          child: Container(
-                                                            child: Row(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .max,
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .start,
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Icon(
-                                                                  Icons
-                                                                      .info_outline_rounded,
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .primary,
-                                                                  size: 20.0,
-                                                                ),
-                                                                Expanded(
-                                                                  flex: 1,
-                                                                  child: Column(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .min,
-                                                                    mainAxisAlignment:
-                                                                        MainAxisAlignment
-                                                                            .start,
-                                                                    crossAxisAlignment:
-                                                                        CrossAxisAlignment
-                                                                            .center,
-                                                                    children: [
-                                                                      Text(
-                                                                        'Guest Access',
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .titleSmall
-                                                                            .override(
-                                                                              font: GoogleFonts.sourceSans3(
-                                                                                fontWeight: FontWeight.bold,
-                                                                                fontStyle: FlutterFlowTheme.of(context).titleSmall.fontStyle,
-                                                                              ),
-                                                                              color: FlutterFlowTheme.of(context).primaryText,
-                                                                              letterSpacing: 0.0,
+                                                        iconPresent: true,
+                                                        iconEndPresent: false,
+                                                        content:
+                                                            'Continue as Guest',
+                                                        variant: 'primary',
+                                                        size: 'large',
+                                                        fullWidth: true,
+                                                        loading: false,
+                                                        disabled: false,
+                                                        onTapAction: () async {
+                                                          logFirebaseEvent(
+                                                              'SIGN_UP_AND_LOGIN_REAL_ButtonGuest_CALLB');
+                                                          logFirebaseEvent(
+                                                              'ButtonGuest_auth');
+                                                          GoRouter.of(context)
+                                                              .prepareAuthEvent();
+                                                          final user =
+                                                              await authManager
+                                                                  .signInAnonymously(
+                                                                      context);
+                                                          if (user == null) {
+                                                            return;
+                                                          }
+
+                                                          context.goNamedAuth(
+                                                              CampusInteractiveMapWidget
+                                                                  .routeName,
+                                                              context.mounted);
+                                                        },
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Align(
+                                                    alignment:
+                                                        AlignmentDirectional(
+                                                            0.0, 0.0),
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .secondaryBackground,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(16.0),
+                                                        shape:
+                                                            BoxShape.rectangle,
+                                                        border: Border.all(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .alternate,
+                                                          width: 1.0,
+                                                        ),
+                                                      ),
+                                                      child: Padding(
+                                                        padding: EdgeInsets.all(
+                                                            24.0),
+                                                        child: Container(
+                                                          child: Row(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .start,
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Icon(
+                                                                Icons
+                                                                    .info_outline_rounded,
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primary,
+                                                                size: 20.0,
+                                                              ),
+                                                              Expanded(
+                                                                flex: 1,
+                                                                child: Column(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .min,
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .start,
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .center,
+                                                                  children: [
+                                                                    Text(
+                                                                      'Guest Access',
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.sourceSans3(
                                                                               fontWeight: FontWeight.bold,
                                                                               fontStyle: FlutterFlowTheme.of(context).titleSmall.fontStyle,
-                                                                              lineHeight: 1.3,
                                                                             ),
-                                                                      ),
-                                                                      Text(
-                                                                        'View the campus map and real-time shuttle routes instantly. Sign in to save your class schedule or report campus hazards.',
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodySmall
-                                                                            .override(
-                                                                              font: GoogleFonts.sourceSans3(
-                                                                                fontWeight: FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                                                                              ),
-                                                                              color: FlutterFlowTheme.of(context).secondaryText,
-                                                                              letterSpacing: 0.0,
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FontWeight.bold,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).titleSmall.fontStyle,
+                                                                            lineHeight:
+                                                                                1.3,
+                                                                          ),
+                                                                    ),
+                                                                    Text(
+                                                                      'View the campus map and real-time shuttle routes instantly. Sign in to save your class schedule or report campus hazards.',
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodySmall
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.sourceSans3(
                                                                               fontWeight: FlutterFlowTheme.of(context).bodySmall.fontWeight,
                                                                               fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                                                                              lineHeight: 1.6,
                                                                             ),
-                                                                      ),
-                                                                    ].divide(SizedBox(
-                                                                        height:
-                                                                            4.0)),
-                                                                  ),
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).secondaryText,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).bodySmall.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodySmall.fontStyle,
+                                                                            lineHeight:
+                                                                                1.6,
+                                                                          ),
+                                                                    ),
+                                                                  ].divide(SizedBox(
+                                                                      height:
+                                                                          4.0)),
                                                                 ),
-                                                              ].divide(SizedBox(
-                                                                  width: 16.0)),
-                                                            ),
+                                                              ),
+                                                            ].divide(SizedBox(
+                                                                width: 16.0)),
                                                           ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ].divide(
-                                                      SizedBox(height: 16.0)),
-                                                ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 16.0)),
                                               ),
+                                            ),
                                           ],
                                         ),
                                       ],

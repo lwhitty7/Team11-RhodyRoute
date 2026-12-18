@@ -9,6 +9,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -602,57 +603,82 @@ class _HazardReportWidgetState extends State<HazardReportWidget> {
                           } else {
                             logFirebaseEvent('Button_backend_call');
 
-                            await HazardCollectionsRecord.collection
-                                .doc()
-                                .set(createHazardCollectionsRecordData(
-                                  title: valueOrDefault<String>(
-                                    () {
-                                      if (_model.selectedComponentIndex == 1) {
-                                        return 'Path Blocked';
-                                      } else if (_model
-                                              .selectedComponentIndex ==
-                                          2) {
-                                        return 'Event Closure';
-                                      } else {
-                                        return 'Safety Concern';
-                                      }
-                                    }(),
-                                    'None',
-                                  ),
-                                  description: valueOrDefault<String>(
-                                    _model.descriptionHazardModel
-                                        .inputTextController.text,
-                                    'None',
-                                  ),
-                                  timeToExpire: valueOrDefault<int>(
-                                    () {
-                                      if (_model.dropdownExpireHazardValue !=
-                                          '1 Hour') {
-                                        return 1;
-                                      } else if (_model
-                                              .dropdownExpireHazardValue ==
-                                          '4 Hours') {
-                                        return 4;
-                                      } else if (_model
-                                              .dropdownExpireHazardValue ==
-                                          '12 Hours') {
-                                        return 12;
-                                      } else {
-                                        return 24;
-                                      }
-                                    }(),
-                                    -1,
-                                  ),
-                                  createdTime: getCurrentTimestamp,
-                                  location: currentUserLocationValue,
-                                  user: currentUserReference,
-                                  expired: false,
-                                  photoUrl: valueOrDefault<String>(
-                                    _model.uploadedLocalFile_uploadData9va
-                                        .originalFilename,
-                                    'no picture',
-                                  ),
-                                ));
+                            await HazardCollectionsRecord.collection.doc().set({
+                              ...createHazardCollectionsRecordData(
+                                title: valueOrDefault<String>(
+                                  () {
+                                    if (_model.selectedComponentIndex == 1) {
+                                      return 'Path Blocked';
+                                    } else if (_model.selectedComponentIndex ==
+                                        2) {
+                                      return 'Event Closure';
+                                    } else {
+                                      return 'Safety Concern';
+                                    }
+                                  }(),
+                                  'None',
+                                ),
+                                description: valueOrDefault<String>(
+                                  _model.descriptionHazardModel
+                                      .inputTextController.text,
+                                  'None',
+                                ),
+                                timeToExpire: valueOrDefault<int>(
+                                  () {
+                                    if (_model.dropdownExpireHazardValue ==
+                                        '1 Hour') {
+                                      return 1;
+                                    } else if (_model
+                                            .dropdownExpireHazardValue ==
+                                        '4 Hours') {
+                                      return 4;
+                                    } else if (_model
+                                            .dropdownExpireHazardValue ==
+                                        '12 Hours') {
+                                      return 12;
+                                    } else {
+                                      return 24;
+                                    }
+                                  }(),
+                                  -1,
+                                ),
+                                location: currentUserLocationValue,
+                                user: currentUserReference,
+                                expired: false,
+                                photoUrl: valueOrDefault<String>(
+                                  _model.uploadedLocalFile_uploadData9va
+                                      .originalFilename,
+                                  'no picture',
+                                ),
+                                hazardType:
+                                    _model.selectedComponentIndex?.toString(),
+                                expiresAt: functions.getHazardExpirationTime(
+                                    valueOrDefault<int>(
+                                  () {
+                                    if (_model.dropdownExpireHazardValue ==
+                                        '1 Hour') {
+                                      return 1;
+                                    } else if (_model
+                                            .dropdownExpireHazardValue ==
+                                        '4 Hours') {
+                                      return 4;
+                                    } else if (_model
+                                            .dropdownExpireHazardValue ==
+                                        '12 Hours') {
+                                      return 12;
+                                    } else {
+                                      return 24;
+                                    }
+                                  }(),
+                                  -1,
+                                )),
+                              ),
+                              ...mapToFirestore(
+                                {
+                                  'CreatedTime': FieldValue.serverTimestamp(),
+                                },
+                              ),
+                            });
                             logFirebaseEvent('Button_navigate_to');
 
                             context.pushNamed(

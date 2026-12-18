@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '/backend/backend.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -97,11 +98,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => UserSatisfactionSurveryWidget(),
         ),
         FFRoute(
-          name: AddClassScheduleWidget.routeName,
-          path: AddClassScheduleWidget.routePath,
-          builder: (context, params) => AddClassScheduleWidget(),
-        ),
-        FFRoute(
           name: ProfileCreationWidget.routeName,
           path: ProfileCreationWidget.routePath,
           builder: (context, params) => ProfileCreationWidget(),
@@ -110,30 +106,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: TestWidget.routeName,
           path: TestWidget.routePath,
           builder: (context, params) => TestWidget(),
-        ),
-        FFRoute(
-          name: ClassScheduleListWidget.routeName,
-          path: ClassScheduleListWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'ClassScheduleList')
-              : ClassScheduleListWidget(),
-        ),
-        FFRoute(
-          name: SignUpAndLoginRealWidget.routeName,
-          path: SignUpAndLoginRealWidget.routePath,
-          builder: (context, params) => SignUpAndLoginRealWidget(),
-        ),
-        FFRoute(
-          name: CampusInteractiveMapWidget.routeName,
-          path: CampusInteractiveMapWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'CampusInteractiveMap')
-              : CampusInteractiveMapWidget(),
-        ),
-        FFRoute(
-          name: HazardReportWidget.routeName,
-          path: HazardReportWidget.routePath,
-          builder: (context, params) => HazardReportWidget(),
         ),
         FFRoute(
           name: ProfileScreenWidget.routeName,
@@ -148,6 +120,48 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'ShuttleTracker')
               : ShuttleTrackerWidget(),
+        ),
+        FFRoute(
+          name: AddClassScheduleWidget.routeName,
+          path: AddClassScheduleWidget.routePath,
+          asyncParams: {
+            'taskDoc':
+                getDoc(['class_schedules'], ClassSchedulesRecord.fromSnapshot),
+          },
+          builder: (context, params) => AddClassScheduleWidget(
+            isEditing: params.getParam(
+              'isEditing',
+              ParamType.bool,
+            ),
+            taskDoc: params.getParam(
+              'taskDoc',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CampusInteractiveMapWidget.routeName,
+          path: CampusInteractiveMapWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'CampusInteractiveMap')
+              : CampusInteractiveMapWidget(),
+        ),
+        FFRoute(
+          name: HazardReportWidget.routeName,
+          path: HazardReportWidget.routePath,
+          builder: (context, params) => HazardReportWidget(),
+        ),
+        FFRoute(
+          name: ClassScheduleListWidget.routeName,
+          path: ClassScheduleListWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'ClassScheduleList')
+              : ClassScheduleListWidget(),
+        ),
+        FFRoute(
+          name: SignUpAndLoginRealWidget.routeName,
+          path: SignUpAndLoginRealWidget.routePath,
+          builder: (context, params) => SignUpAndLoginRealWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

@@ -7,6 +7,7 @@ import 'schema/util/firestore_util.dart';
 
 import 'schema/nps_surverycollection_record.dart';
 import 'schema/users_record.dart';
+import 'schema/class_schedules_record.dart';
 import 'schema/hazard_collections_record.dart';
 
 export 'dart:async' show StreamSubscription;
@@ -18,6 +19,7 @@ export 'schema/util/schema_util.dart';
 
 export 'schema/nps_surverycollection_record.dart';
 export 'schema/users_record.dart';
+export 'schema/class_schedules_record.dart';
 export 'schema/hazard_collections_record.dart';
 
 /// Functions to query NpsSurverycollectionRecords (as a Stream and as a Future).
@@ -89,6 +91,43 @@ Future<List<UsersRecord>> queryUsersRecordOnce({
     queryCollectionOnce(
       UsersRecord.collection,
       UsersRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ClassSchedulesRecords (as a Stream and as a Future).
+Future<int> queryClassSchedulesRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ClassSchedulesRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ClassSchedulesRecord>> queryClassSchedulesRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ClassSchedulesRecord.collection,
+      ClassSchedulesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ClassSchedulesRecord>> queryClassSchedulesRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ClassSchedulesRecord.collection,
+      ClassSchedulesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

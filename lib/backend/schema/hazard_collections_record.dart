@@ -55,6 +55,16 @@ class HazardCollectionsRecord extends FirestoreRecord {
   String get photoUrl => _photoUrl ?? '';
   bool hasPhotoUrl() => _photoUrl != null;
 
+  // "HazardType" field.
+  String? _hazardType;
+  String get hazardType => _hazardType ?? '';
+  bool hasHazardType() => _hazardType != null;
+
+  // "ExpiresAt" field.
+  DateTime? _expiresAt;
+  DateTime? get expiresAt => _expiresAt;
+  bool hasExpiresAt() => _expiresAt != null;
+
   void _initializeFields() {
     _title = snapshotData['Title'] as String?;
     _description = snapshotData['Description'] as String?;
@@ -64,6 +74,8 @@ class HazardCollectionsRecord extends FirestoreRecord {
     _location = snapshotData['Location'] as LatLng?;
     _user = snapshotData['User'] as DocumentReference?;
     _photoUrl = snapshotData['photo_url'] as String?;
+    _hazardType = snapshotData['HazardType'] as String?;
+    _expiresAt = snapshotData['ExpiresAt'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -110,6 +122,8 @@ Map<String, dynamic> createHazardCollectionsRecordData({
   LatLng? location,
   DocumentReference? user,
   String? photoUrl,
+  String? hazardType,
+  DateTime? expiresAt,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -121,6 +135,8 @@ Map<String, dynamic> createHazardCollectionsRecordData({
       'Location': location,
       'User': user,
       'photo_url': photoUrl,
+      'HazardType': hazardType,
+      'ExpiresAt': expiresAt,
     }.withoutNulls,
   );
 
@@ -140,7 +156,9 @@ class HazardCollectionsRecordDocumentEquality
         e1?.createdTime == e2?.createdTime &&
         e1?.location == e2?.location &&
         e1?.user == e2?.user &&
-        e1?.photoUrl == e2?.photoUrl;
+        e1?.photoUrl == e2?.photoUrl &&
+        e1?.hazardType == e2?.hazardType &&
+        e1?.expiresAt == e2?.expiresAt;
   }
 
   @override
@@ -152,7 +170,9 @@ class HazardCollectionsRecordDocumentEquality
         e?.createdTime,
         e?.location,
         e?.user,
-        e?.photoUrl
+        e?.photoUrl,
+        e?.hazardType,
+        e?.expiresAt
       ]);
 
   @override

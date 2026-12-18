@@ -1,9 +1,12 @@
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/components/app_navigation_widget.dart';
-import '/components/button_widget.dart';
 import '/components/class_item_widget.dart';
-import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'class_schedule_list_model.dart';
@@ -76,7 +79,7 @@ class _ClassScheduleListWidgetState extends State<ClassScheduleListWidget> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            'Rhody Maps',
+                            'Rhody Route',
                             style: FlutterFlowTheme.of(context)
                                 .labelSmall
                                 .override(
@@ -121,20 +124,6 @@ class _ClassScheduleListWidgetState extends State<ClassScheduleListWidget> {
                                       lineHeight: 1.2,
                                     ),
                               ),
-                              FlutterFlowIconButton(
-                                borderRadius: 8.0,
-                                buttonSize: 40.0,
-                                fillColor: Colors.transparent,
-                                icon: Icon(
-                                  Icons.calendar_today_outlined,
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  size: 24.0,
-                                ),
-                                onPressed: () {
-                                  print('IconButton pressed ...');
-                                },
-                              ),
                             ],
                           ),
                         ].divide(SizedBox(height: 4.0)),
@@ -169,128 +158,66 @@ class _ClassScheduleListWidgetState extends State<ClassScheduleListWidget> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 4.0),
-                                child: Container(
-                                  child: Text(
-                                    'Monday & Wednesday',
-                                    style: FlutterFlowTheme.of(context)
-                                        .labelSmall
-                                        .override(
-                                          font: GoogleFonts.sourceSans3(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelSmall
-                                                    .fontStyle,
-                                          ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryText,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelSmall
-                                                  .fontStyle,
-                                          lineHeight: 1.4,
-                                        ),
+                              StreamBuilder<List<ClassSchedulesRecord>>(
+                                stream: queryClassSchedulesRecord(
+                                  queryBuilder: (classSchedulesRecord) =>
+                                      classSchedulesRecord.where(
+                                    'user',
+                                    isEqualTo: currentUserReference,
                                   ),
                                 ),
-                              ),
-                              wrapWithModel(
-                                model: _model.classItemModel1,
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClassItemWidget(
-                                  days: 'MW',
-                                  location: 'Lippitt Hall, Rm 202',
-                                  name: 'Introduction to Design',
-                                  time: '10:00 AM',
-                                ),
-                              ),
-                              wrapWithModel(
-                                model: _model.classItemModel2,
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClassItemWidget(
-                                  days: 'MW',
-                                  location: 'Tyler Hall, Rm 104',
-                                  name: 'Computer Science 101',
-                                  time: '01:00 PM',
-                                ),
-                              ),
-                              Container(
-                                height: 16.0,
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 4.0),
-                                child: Container(
-                                  child: Text(
-                                    'Tuesday & Thursday',
-                                    style: FlutterFlowTheme.of(context)
-                                        .labelSmall
-                                        .override(
-                                          font: GoogleFonts.sourceSans3(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelSmall
-                                                    .fontStyle,
+                                builder: (context, snapshot) {
+                                  // Customize what your widget looks like when it's loading.
+                                  if (!snapshot.hasData) {
+                                    return Center(
+                                      child: SizedBox(
+                                        width: 50.0,
+                                        height: 50.0,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            FlutterFlowTheme.of(context)
+                                                .primary,
                                           ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryText,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelSmall
-                                                  .fontStyle,
-                                          lineHeight: 1.4,
                                         ),
-                                  ),
-                                ),
-                              ),
-                              wrapWithModel(
-                                model: _model.classItemModel3,
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClassItemWidget(
-                                  days: 'TR',
-                                  location: 'Coastal Institute',
-                                  name: 'Campus Geography',
-                                  time: '09:30 AM',
-                                ),
-                              ),
-                              wrapWithModel(
-                                model: _model.classItemModel4,
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClassItemWidget(
-                                  days: 'TR',
-                                  location: 'Swan Hall, Auditorium',
-                                  name: 'Rhode Island History',
-                                  time: '11:00 AM',
-                                ),
-                              ),
-                              wrapWithModel(
-                                model: _model.classItemModel5,
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClassItemWidget(
-                                  days: 'TR',
-                                  location: 'Weaver Auditorium',
-                                  name: 'Environmental Ethics',
-                                  time: '02:00 PM',
-                                ),
+                                      ),
+                                    );
+                                  }
+                                  List<ClassSchedulesRecord>
+                                      columnClassSchedulesRecordList =
+                                      snapshot.data!;
+
+                                  return Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: List.generate(
+                                        columnClassSchedulesRecordList.length,
+                                        (columnIndex) {
+                                      final columnClassSchedulesRecord =
+                                          columnClassSchedulesRecordList[
+                                              columnIndex];
+                                      return ClassItemWidget(
+                                        key: Key(
+                                            'Key250_${columnIndex}_of_${columnClassSchedulesRecordList.length}'),
+                                        days: functions.formatMeetingDays(
+                                            columnClassSchedulesRecord
+                                                .meetingDays
+                                                .toList()),
+                                        location:
+                                            columnClassSchedulesRecord.location,
+                                        name: columnClassSchedulesRecord
+                                            .className,
+                                        time: dateTimeFormat(
+                                            "jm",
+                                            columnClassSchedulesRecord
+                                                .startTime),
+                                        classRef: columnClassSchedulesRecord
+                                            .reference,
+                                        classEditItem:
+                                            columnClassSchedulesRecord,
+                                      );
+                                    }).divide(SizedBox(height: 20.0)),
+                                  );
+                                },
                               ),
                             ].divide(SizedBox(height: 16.0)),
                           ),
@@ -305,24 +232,43 @@ class _ClassScheduleListWidgetState extends State<ClassScheduleListWidget> {
               child: Padding(
                 padding: EdgeInsets.all(24.0),
                 child: Container(
-                  child: wrapWithModel(
-                    model: _model.buttonModel,
-                    updateCallback: () => safeSetState(() {}),
-                    child: ButtonWidget(
-                      icon: Icon(
-                        Icons.add_rounded,
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        size: 24.0,
-                      ),
-                      iconPresent: true,
-                      iconEndPresent: false,
-                      content: 'Add New Class',
-                      variant: 'primary',
-                      size: 'medium',
-                      fullWidth: true,
-                      loading: false,
-                      disabled: false,
-                      onTapAction: () async {},
+                  child: FFButtonWidget(
+                    onPressed: () async {
+                      logFirebaseEvent(
+                          'CLASS_SCHEDULE_LIST__ADD_NEW_CLASS_BTN_O');
+                      logFirebaseEvent('Button_navigate_to');
+
+                      context.pushNamed(AddClassScheduleWidget.routeName);
+                    },
+                    text: '+ Add New Class',
+                    options: FFButtonOptions(
+                      height: 40.0,
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                      iconPadding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                      color: FlutterFlowTheme.of(context).primary,
+                      textStyle:
+                          FlutterFlowTheme.of(context).titleSmall.override(
+                                font: GoogleFonts.sourceSans3(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                                color: FlutterFlowTheme.of(context).onPrimary,
+                                letterSpacing: 0.0,
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontStyle,
+                              ),
+                      elevation: 0.0,
+                      borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
                 ),

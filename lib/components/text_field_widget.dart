@@ -89,6 +89,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
     context.watch<FFAppState>();
 
     return Container(
+      decoration: BoxDecoration(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.start,
@@ -377,48 +378,11 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                     widget.leadingIconPresent,
                     true,
                   ))
-                    Icon(
-                      Icons.email_outlined,
-                      color: valueOrDefault<Color>(
-                        () {
-                          if (valueOrDefault<String>(
-                                widget.variant,
-                                'outlined',
-                              ) ==
-                              'filled') {
-                            return FlutterFlowTheme.of(context).primaryText;
-                          } else if (valueOrDefault<String>(
-                                widget.variant,
-                                'outlined',
-                              ) ==
-                              'ghost') {
-                            return FlutterFlowTheme.of(context).primaryText;
-                          } else {
-                            return FlutterFlowTheme.of(context).primaryText;
-                          }
-                        }(),
-                        FlutterFlowTheme.of(context).primaryText,
-                      ),
-                      size: valueOrDefault<double>(
-                        () {
-                          if (valueOrDefault<String>(
-                                widget.variant,
-                                'outlined',
-                              ) ==
-                              'filled') {
-                            return 16.0;
-                          } else if (valueOrDefault<String>(
-                                widget.variant,
-                                'outlined',
-                              ) ==
-                              'ghost') {
-                            return 16.0;
-                          } else {
-                            return 16.0;
-                          }
-                        }(),
-                        16.0,
-                      ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 8.0, 0.0),
+                      child: valueOrDefault<Widget>(
+                          widget.leadingIcon, const SizedBox.shrink()),
                     ),
                   Expanded(
                     flex: 1,
@@ -433,25 +397,47 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                       onFieldSubmitted: (_) async {
                         logFirebaseEvent(
                             'TEXT_FIELD_Input_ON_TEXTFIELD_SUBMIT');
-                        logFirebaseEvent('Input_update_app_state');
-                        FFAppState().lockedDestination = LatLng(0, 0);
-                        safeSetState(() {});
-                        logFirebaseEvent('Input_update_app_state');
-                        FFAppState().routePoints = functions
-                            .getCampusRoute(
-                                FFAppState().mapCenter,
-                                _model.inputTextController.text,
-                                FFAppState().activeHazards.toList(),
-                                FFAppState().lockedDestination)
-                            .toList()
-                            .cast<LatLng>();
-                        FFAppState().lockedDestinationQuery =
-                            _model.inputTextController.text;
-                        FFAppState().update(() {});
+                        if (FFAppState().hasNavigationLocation == true) {
+                          logFirebaseEvent('Input_update_app_state');
+                          FFAppState().lockedDestination = LatLng(0, 0);
+                          safeSetState(() {});
+                          logFirebaseEvent('Input_update_app_state');
+                          FFAppState().routePoints = functions
+                              .getCampusRoute(
+                                  FFAppState().navigationLocation,
+                                  _model.inputTextController.text,
+                                  FFAppState().activeHazards.toList(),
+                                  FFAppState().lockedDestination)
+                              .toList()
+                              .cast<LatLng>();
+                          FFAppState().lockedDestinationQuery =
+                              _model.inputTextController.text;
+                          FFAppState().update(() {});
+                        } else {
+                          logFirebaseEvent('Input_show_snack_bar');
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Waiting for GPS location. Please try again once your location is available.',
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor: FlutterFlowTheme.of(context)
+                                  .primaryBackground,
+                            ),
+                          );
+                        }
                       },
+                      readOnly: (FFAppState().isOnEditingClass == true) &&
+                          ((widget.label == 'Start') ||
+                              (widget.label == 'End')),
                       obscureText: false,
                       decoration: InputDecoration(
                         isDense: true,
+                        alignLabelWithHint: false,
                         hintText: valueOrDefault<String>(
                           widget.hint,
                           'student@uri.edu',
@@ -550,7 +536,8 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                     widget.trailingIconPresent,
                     false,
                   ))
-                    widget.trailingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.trailingIcon, const SizedBox.shrink()),
                 ],
               ),
             ),

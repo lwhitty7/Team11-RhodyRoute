@@ -152,4 +152,22 @@ class FFAppState extends ChangeNotifier {
   set lockedDestinationQuery(String value) {
     _lockedDestinationQuery = value;
   }
+
+  int _mapRecenterRequest = 0;
+  int get mapRecenterRequest => _mapRecenterRequest;
+  set mapRecenterRequest(int value) {
+    _mapRecenterRequest = value;
+  }
+
+  bool _isEditing = false;
+  bool get isEditing => _isEditing;
+  set isEditing(bool value) {
+    _isEditing = value;
+  }
+
+  bool _isOnEditingClass = false;
+  bool get isOnEditingClass => _isOnEditingClass;
+  set isOnEditingClass(bool value) {
+    _isOnEditingClass = value;
+  }
 }

@@ -1,6 +1,5 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
@@ -91,9 +90,6 @@ class _ButtonWidgetState extends State<ButtonWidget> {
           logFirebaseEvent('BUTTON_COMP_Container_ON_TAP');
           logFirebaseEvent('Container_execute_callback');
           await widget.onTapAction?.call();
-          logFirebaseEvent('Container_navigate_to');
-
-          context.pushNamed(CampusInteractiveMapWidget.routeName);
         },
         child: Container(
           decoration: BoxDecoration(
@@ -339,7 +335,8 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                         widget.iconPresent,
                         false,
                       ))
-                        widget.icon!,
+                        valueOrDefault<Widget>(
+                            widget.icon, const SizedBox.shrink()),
                       Text(
                         valueOrDefault<String>(
                           widget.content,
@@ -407,7 +404,8 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                         widget.iconEndPresent,
                         false,
                       ))
-                        widget.iconEnd!,
+                        valueOrDefault<Widget>(
+                            widget.iconEnd, const SizedBox.shrink()),
                     ].divide(SizedBox(width: 8.0)),
                   ),
                 ),

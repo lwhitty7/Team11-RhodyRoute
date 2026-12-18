@@ -66,7 +66,7 @@ class _ActionPillWidgetState extends State<ActionPillWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              widget.icon!,
+              valueOrDefault<Widget>(widget.icon, const SizedBox.shrink()),
               Text(
                 valueOrDefault<String>(
                   widget.label,
